@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_set_concepts",
+  "source_file": "infolder/macros/define_concepts.sas",
+  "source_blob_sha": "3fa55cbd5af0370edeb8f20779baed3b17b2255d",
+  "source_commit": "9bc523c9d43655a912829884ccfd30a32cd03657",
+  "notes": "define_concepts/set_concepts macros run unmodified against mock code-list datasets standing in for code_reference.cpt; autoexec caps rows."
+}

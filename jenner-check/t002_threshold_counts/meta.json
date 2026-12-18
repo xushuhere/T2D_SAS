@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_threshold_counts",
+  "source_file": "infolder/macros/master_part2.sas",
+  "source_blob_sha": "4d7095eac04b5b67b54a62b4c062806b273e7fdb",
+  "source_commit": "9bc523c9d43655a912829884ccfd30a32cd03657",
+  "notes": "threshold format + count_by_cases and by_race SQL/TABULATE steps from master_part2 against a mock selected-cases table."
+}

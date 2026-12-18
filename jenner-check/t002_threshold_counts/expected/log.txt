@@ -1,0 +1,99 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock stand-in for dmlocal.T1712_SELECTED_CASES (one row per patient and case type) */
+5          %let threshold=11;
+6          %let DMID=DM1;
+7          data selected_cases;
+8            length patid $6 case_type $12 race $2;
+9            do i=1 to 30;
+10             patid=cats('P',put(i,z3.));
+11             case_type=ifc(i<=20,'CASE1','CASE2');
+12             race=ifc(mod(i,3)=0,'01','03');
+13             output;
+14           end;
+15           do i=1 to 4;
+16             patid=cats('Q',put(i,z3.));
+17             case_type='CASE3';
+18             race='05';
+19             output;
+20           end;
+21           drop i;
+22         run;
+
+NOTE: The data set WORK.SELECTED_CASES has 34 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         PROC FORMAT;
+25           VALUE threshold
+26                .n="N/A"
+27         	   .t="BT"
+28                 0 < - &threshold="BT"
+29                 other = [16.0];
+30         RUN;
+NOTE: Format THRESHOLD has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         /* all cases */
+33         proc sql;
+34         create table &DMID._cnt_by_cases as
+35         select count(*) format=threshold. as cnt, CASE_TYPE
+36         From
+37
+38         (select distinct PATID, CASE_TYPE from selected_cases) x
+39         group by 2
+40         ;
+NOTE: Table WORK.DM1_CNT_BY_CASES created, with 3 rows and 2 columns.
+41         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+42
+43         proc tabulate data=&DMID._cnt_by_cases;
+44         var cnt;
+45         class case_type;
+46         table  cnt*f=threshold. * case_type;
+47         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         /* all cases by race */
+50         proc sql;
+51         create table &DMID._cnt_by_cases_race as
+52         select count(*) format=threshold. as cnt, RACE, CASE_TYPE
+53         From
+54         (select distinct PATID, RACE, CASE_TYPE from selected_cases) x
+55         group by 2,3
+56         ;
+NOTE: Table WORK.DM1_CNT_BY_CASES_RACE created, with 5 rows and 3 columns.
+57         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+58
+59         proc tabulate data=&DMID._cnt_by_cases_race;
+60         var cnt;
+61         class race case_type;
+62         table race, cnt*f=threshold. * case_type;
+63         run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

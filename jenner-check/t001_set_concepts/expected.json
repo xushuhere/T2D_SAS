@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T19:43:51.244353Z",
+  "_captured_run_id": "r_3d95d6ccf948452d95af7b7dcd39ddfc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.CODES has 2 observations and 4 variables.",
+    "Table WORK.CONCEPTS created, with 1 rows and 2 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
